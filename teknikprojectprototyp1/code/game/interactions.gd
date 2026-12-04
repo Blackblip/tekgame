@@ -77,6 +77,13 @@ func dupe_info_ui(text):
 	newUI.name = str(text)
 	newUI.text = str(text)
 
+func cost_calc(building):
+	var cost = Configs.buildings[building].ActionCost
+	for i in $"./GridContainer/BUILDINGS".get_children():
+		var data = Configs.buildings[i.get_meta("Building")]
+		if data.Name == building:
+			cost += Configs.buildings[building].CostIncrease
+	return cost
 
 func update_scroll(tile_data):
 	cleanse_info_ui()
@@ -95,12 +102,14 @@ func update_scroll(tile_data):
 
 	dupe_info_ui(tile_data.tile_id)
 	dupe_info_ui(tile_data.tileType)
+	if tile_data.broken == true:
+		dupe_info_ui("Ruins")
 
 	if tile_data.building != "":
-		dupe_info_ui(tile_data.building)
+		dupe_info_ui(str(tile_data.building))
 	if str(tile_data.action_scheduled_on) != "":
 		dupe_info_ui(str("Targeting: ", tile_data.action_scheduled_on))
-
+		
 	if tile_data.scheduled == true:
 		if $"../TurnHandler".current_turn == 0:
 			var Building = $"../TurnHandler/P1G".schedule[str(tile_data.tile_pos)]

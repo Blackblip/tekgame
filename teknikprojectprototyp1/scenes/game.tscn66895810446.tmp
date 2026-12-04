@@ -1,0 +1,397 @@
+[gd_scene load_steps=20 format=3 uid="uid://dfol304vf38b7"]
+
+[ext_resource type="Script" uid="uid://cvw2sg0y2m6e1" path="res://code/game/action_handler.gd" id="2_lbhrr"]
+[ext_resource type="Script" uid="uid://d4n58ctcbe3" path="res://code/game/turn_handler.gd" id="2_yqjtg"]
+[ext_resource type="Script" uid="uid://breu6678utj76" path="res://code/game/building_handler.gd" id="3_iywne"]
+[ext_resource type="Script" uid="uid://8036owrisytb" path="res://code/game/interactions.gd" id="3_lnu2h"]
+[ext_resource type="Shader" uid="uid://dwmwvqgg2wprq" path="res://code/shaders/crtTV_effect.gdshader" id="4_dinhu"]
+[ext_resource type="Script" uid="uid://jm3hfebbiufq" path="res://code/game/map_selector.gd" id="4_lbhrr"]
+[ext_resource type="Texture2D" uid="uid://q6r6p0i7utfa" path="res://Assets/sprites/shittyarrow.png" id="6_0tnpc"]
+[ext_resource type="Texture2D" uid="uid://xlfsdnkdfpgl" path="res://Assets/sprites/Big_City_Building_1.png" id="6_p57ef"]
+[ext_resource type="Texture2D" uid="uid://c0qcrcu45nprk" path="res://Assets/sprites/CancelSprite.png" id="6_u5sy4"]
+[ext_resource type="Texture2D" uid="uid://dtqawh2usbejr" path="res://Assets/sprites/expansionsprite.png" id="8_gee14"]
+[ext_resource type="Texture2D" uid="uid://cfrl3tu0x5t3g" path="res://Assets/sprites/missileplaceholder.png" id="9_kvpfn"]
+[ext_resource type="Texture2D" uid="uid://bmg4twqsv5buy" path="res://Assets/sprites/shieldorsum.png" id="10_dinhu"]
+[ext_resource type="Script" uid="uid://v5kq3s2xq8bf" path="res://code/makeVis.gd" id="13_kvuet"]
+[ext_resource type="Script" uid="uid://di7jm0v8mpgf8" path="res://code/music_handler.gd" id="14_trtic"]
+[ext_resource type="Script" uid="uid://dmnvr47mev0h" path="res://code/sound_handler.gd" id="15_ir15t"]
+
+[sub_resource type="Theme" id="Theme_lnu2h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lbhrr"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0, 0, 0, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ir15t"]
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kvuet"]
+shader = ExtResource("4_dinhu")
+shader_parameter/curvature = 0.01
+shader_parameter/scanline_strength = 0.474
+shader_parameter/vignette_strength = 0.254
+shader_parameter/chromatic_aberration = 0.001
+shader_parameter/noise_strength = 0.1
+shader_parameter/brightness = 1.55
+
+[node name="Game" type="Node2D"]
+position = Vector2(-34, 0)
+metadata/_edit_horizontal_guides_ = [-54.0]
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_right = 43.0
+offset_bottom = 43.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="UI" type="Control" parent="CenterContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="EndTurn" type="Button" parent="CenterContainer/UI"]
+layout_mode = 0
+offset_left = 548.0
+offset_top = 449.0
+offset_right = 634.0
+offset_bottom = 537.0
+text = "END"
+
+[node name="StartTurn" type="Button" parent="CenterContainer/UI"]
+layout_mode = 0
+offset_left = 548.0
+offset_top = 449.0
+offset_right = 634.0
+offset_bottom = 537.0
+text = "START"
+
+[node name="TurnsLeft" type="Label" parent="CenterContainer/UI"]
+layout_mode = 0
+offset_left = 539.0
+offset_top = 5.0
+offset_right = 642.0
+offset_bottom = 88.0
+theme_override_font_sizes/font_size = 45
+text = "300"
+horizontal_alignment = 1
+
+[node name="PActions" type="Label" parent="CenterContainer/UI"]
+layout_mode = 0
+offset_left = 547.0
+offset_top = 390.0
+offset_right = 637.0
+offset_bottom = 441.0
+theme_override_font_sizes/font_size = 30
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Information" type="Control" parent="CenterContainer/UI"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VContainer" type="VBoxContainer" parent="CenterContainer/UI/Information"]
+layout_mode = 0
+offset_left = 549.0
+offset_top = 61.0
+offset_right = 638.0
+offset_bottom = 401.0
+
+[node name="Template" type="Label" parent="CenterContainer/UI/Information/VContainer"]
+visible = false
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TurnHandler" type="Node" parent="."]
+script = ExtResource("2_yqjtg")
+
+[node name="P2G" type="Node2D" parent="TurnHandler" node_paths=PackedStringArray("sound_handler")]
+z_index = 1
+z_as_relative = false
+position = Vector2(-34, 0)
+script = ExtResource("2_lbhrr")
+sound_handler = NodePath("../../SoundsP2")
+
+[node name="GridContainer" type="Panel" parent="TurnHandler/P2G"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 641.0
+offset_top = 25.0
+offset_right = 1182.0
+offset_bottom = 784.0
+grow_horizontal = 0
+theme = SubResource("Theme_lnu2h")
+theme_override_styles/panel = SubResource("StyleBoxFlat_lbhrr")
+metadata/GridPosition = Vector2(1.415, 15.915)
+metadata/Player = 2
+
+[node name="BUILDINGS" type="Node2D" parent="TurnHandler/P2G/GridContainer"]
+position = Vector2(-600, -1)
+script = ExtResource("3_iywne")
+
+[node name="IconsTile" type="Node2D" parent="TurnHandler/P2G/GridContainer"]
+position = Vector2(-600, -1)
+
+[node name="pName" type="Label" parent="TurnHandler/P2G"]
+offset_left = 744.0
+offset_top = 4.0
+offset_right = 1077.0
+offset_bottom = 27.0
+mouse_filter = 0
+text = "PLAYER 2"
+horizontal_alignment = 1
+
+[node name="P1G" type="Node2D" parent="TurnHandler" node_paths=PackedStringArray("sound_handler")]
+position = Vector2(-34, 0)
+script = ExtResource("2_lbhrr")
+sound_handler = NodePath("../../SoundsP2")
+
+[node name="GridContainer" type="Panel" parent="TurnHandler/P1G"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 41.0
+offset_top = 24.0
+offset_right = 582.0
+offset_bottom = 723.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_lnu2h")
+theme_override_styles/panel = SubResource("StyleBoxFlat_lbhrr")
+metadata/GridPosition = Vector2(-11.01, 15.915)
+metadata/Player = 1
+
+[node name="BUILDINGS" type="Node2D" parent="TurnHandler/P1G/GridContainer"]
+script = ExtResource("3_iywne")
+
+[node name="IconsTile" type="Node2D" parent="TurnHandler/P1G/GridContainer"]
+
+[node name="pName" type="Label" parent="TurnHandler/P1G"]
+offset_left = 140.0
+offset_top = 4.0
+offset_right = 473.0
+offset_bottom = 27.0
+mouse_filter = 0
+text = "PLAYER 1"
+horizontal_alignment = 1
+
+[node name="TileIDS" type="Control" parent="TurnHandler"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 7.0
+offset_top = 24.0
+offset_right = 47.0
+offset_bottom = 64.0
+mouse_filter = 2
+
+[node name="TemplateID" type="Label" parent="TurnHandler/TileIDS"]
+visible = false
+z_index = 4096
+texture_filter = 1
+layout_mode = 0
+offset_left = -7.0
+offset_top = -24.0
+offset_right = 18.0
+offset_bottom = 1.0
+theme_override_font_sizes/font_size = 8
+text = "5_2"
+label_settings = SubResource("LabelSettings_ir15t")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="MapSelector" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 80.0
+offset_top = 87.0
+offset_right = 120.0
+offset_bottom = 127.0
+script = ExtResource("4_lbhrr")
+
+[node name="GridContainer" type="GridContainer" parent="MapSelector"]
+layout_mode = 0
+offset_left = -19.0
+offset_top = -57.0
+offset_right = 1132.0
+offset_bottom = 592.0
+mouse_filter = 2
+columns = 6
+
+[node name="TemplateButton" type="Button" parent="MapSelector/GridContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "TEMPLATE"
+
+[node name="Choosing" type="Label" parent="MapSelector"]
+layout_mode = 0
+offset_left = 771.0
+offset_top = 499.0
+offset_right = 1080.0
+offset_bottom = 541.0
+theme_override_font_sizes/font_size = 30
+text = "PLAYER IS CHOOSING"
+
+[node name="Interactions" type="ScrollContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 44.0
+offset_top = 559.0
+offset_right = 1178.0
+offset_bottom = 639.0
+grow_horizontal = 2
+grow_vertical = 2
+vertical_scroll_mode = 0
+script = ExtResource("3_lnu2h")
+
+[node name="Expansive" type="HBoxContainer" parent="Interactions"]
+visible = false
+custom_minimum_size = Vector2(70, 70)
+layout_direction = 2
+layout_mode = 2
+size_flags_vertical = 10
+size_flags_stretch_ratio = 0.0
+theme_override_constants/separation = 8
+
+[node name="Return" type="TextureButton" parent="Interactions/Expansive"]
+texture_filter = 1
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture_normal = ExtResource("6_0tnpc")
+stretch_mode = 0
+
+[node name="Cancel" type="TextureButton" parent="Interactions/Expansive"]
+texture_filter = 1
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture_normal = ExtResource("6_u5sy4")
+stretch_mode = 0
+
+[node name="Offensive" type="HBoxContainer" parent="Interactions"]
+visible = false
+custom_minimum_size = Vector2(70, 70)
+layout_direction = 2
+layout_mode = 2
+size_flags_vertical = 10
+size_flags_stretch_ratio = 0.0
+theme_override_constants/separation = 8
+
+[node name="Return" type="TextureButton" parent="Interactions/Offensive"]
+texture_filter = 1
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture_normal = ExtResource("6_0tnpc")
+stretch_mode = 0
+
+[node name="Cancel" type="TextureButton" parent="Interactions/Offensive"]
+texture_filter = 1
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture_normal = ExtResource("6_u5sy4")
+stretch_mode = 0
+
+[node name="Defensive" type="HBoxContainer" parent="Interactions"]
+visible = false
+custom_minimum_size = Vector2(70, 70)
+layout_direction = 2
+layout_mode = 2
+size_flags_vertical = 10
+size_flags_stretch_ratio = 0.0
+theme_override_constants/separation = 8
+
+[node name="Return" type="TextureButton" parent="Interactions/Defensive"]
+texture_filter = 1
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture_normal = ExtResource("6_0tnpc")
+stretch_mode = 0
+
+[node name="Cancel" type="TextureButton" parent="Interactions/Defensive"]
+texture_filter = 1
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture_normal = ExtResource("6_u5sy4")
+stretch_mode = 0
+
+[node name="Main" type="HBoxContainer" parent="Interactions"]
+custom_minimum_size = Vector2(70, 70)
+layout_direction = 2
+layout_mode = 2
+size_flags_vertical = 10
+size_flags_stretch_ratio = 0.0
+theme_override_constants/separation = 8
+
+[node name="Expansive" type="TextureButton" parent="Interactions/Main"]
+texture_filter = 1
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture_normal = ExtResource("8_gee14")
+stretch_mode = 0
+
+[node name="Offensive" type="TextureButton" parent="Interactions/Main"]
+texture_filter = 1
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture_normal = ExtResource("9_kvpfn")
+stretch_mode = 0
+
+[node name="Defensive" type="TextureButton" parent="Interactions/Main"]
+texture_filter = 1
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture_normal = ExtResource("10_dinhu")
+stretch_mode = 0
+
+[node name="Template" type="TextureButton" parent="Interactions"]
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture_normal = ExtResource("6_p57ef")
+stretch_mode = 0
+
+[node name="TV_EFFECT" type="ColorRect" parent="."]
+visible = false
+z_index = 4096
+material = SubResource("ShaderMaterial_kvuet")
+offset_left = -155.0
+offset_top = -142.0
+offset_right = 1411.0
+offset_bottom = 795.0
+mouse_filter = 2
+script = ExtResource("13_kvuet")
+
+[node name="Music" type="AudioStreamPlayer" parent="." node_paths=PackedStringArray("Player")]
+autoplay = true
+script = ExtResource("14_trtic")
+Player = NodePath(".")
+Play_onready = true
+
+[node name="SoundsP2" type="AudioStreamPlayer" parent="."]
+script = ExtResource("15_ir15t")
+metadata/Player = 1
+
+[node name="SoundsP1" type="AudioStreamPlayer" parent="."]
+script = ExtResource("15_ir15t")
+metadata/Player = 0
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(610, 322)

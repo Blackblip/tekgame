@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://c7pe7aksun8j2"]
+
+[ext_resource type="Texture2D" uid="uid://clu0p4n6tjgky" path="res://Assets/sprites/ruinicon.png" id="1_seuty"]
+
+[node name="ruin" type="Sprite2D"]
+texture_filter = 1
+texture = ExtResource("1_seuty")

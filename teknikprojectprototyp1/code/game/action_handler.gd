@@ -16,7 +16,6 @@ var scheduled_recap = {
 
 func _ready():
 	turnHandler.turn_changed.connect(_turn_changed)
-
 func _turn_changed(turn):
 	if str(turn) != str(player):
 		for i in icons:
@@ -25,6 +24,7 @@ func _turn_changed(turn):
 		for i in icons:
 			i.visible = false
 	if str(turn) == str(player-1):
+		recap_performed()
 		for i in icons:
 			i.visible = true
 
@@ -33,6 +33,42 @@ func remove_action_icon(action_data):
 	if is_instance_valid(icon):
 		icons.erase(icon)
 		icon.queue_free()
+
+func recap_performed():
+	for recap in scheduled_recap:
+		var data = scheduled_recap[recap]
+		if data.Type == "Bomb":
+			var offensive_data = Configs.offensive_actions[data.Action]
+			var own_grid: TileMapLayer = $"./GridContainer/grid"
+			if offensive_data.Instance:
+				var scene = load(offensive_data.Instance)
+				var instance = scene.instantiate()
+				own_grid.add_child(instance)
+				var global_pos = $"./GridContainer/grid".to_global($"./GridContainer/grid".map_to_local(data.Tile))
+				instance.global_position = Vector2(global_pos.x, -1250)
+				instance.rotation_degrees = 180
+				instance.name = str(data.Tile, " instance")
+				instance.z_index = 1000
+				var tween = create_tween()
+				tween.tween_property(instance, "global_position", Vector2(global_pos.x, global_pos.y), 1.5)
+				tween.play()
+				tween.finished.connect(missile_hit.bind(data, instance))
+
+func missile_hit(data, instance):
+	var explosion_scene = load("res://Assets/sprites/boomboom/explosion.tscn")
+	var explosion_instance: AnimatedSprite2D = explosion_scene.instantiate()
+	$"./GridContainer/grid".add_child(explosion_instance)
+	var global_pos = $"./GridContainer/grid".to_global($"./GridContainer/grid".map_to_local(data.Tile))
+	explosion_instance.global_position = global_pos
+	explosion_instance.name = str(data.Tile)
+	explosion_instance.animation_finished.connect(explosion_anim_finished.bind(explosion_instance, data.Tile))
+	sound_handler.play_sound("Explosion")
+	destroy(instance)
+func explosion_anim_finished(instance, tile):
+	instance.queue_free()
+	scheduled_recap.erase(tile)
+func destroy(instance):
+	instance.queue_free()
 
 func perform_scheduled_actions():
 	var completed = []
@@ -68,24 +104,33 @@ func perform_scheduled_actions():
 			var target_grid
 			if player == 1:
 				target_grid = $"../P2G/GridContainer/grid"
+				var recap = target_grid.get_parent().get_parent().scheduled_recap
+				recap[aa.tile_pos] = {
+					"Type": "Bomb",
+					"Action": aa.Action,
+					"Tile": aa.tile_pos,
+				}
 				
 				if MatchSettings.grid_data_p2[str(aa.tile_pos)].building != "":
-					print("hit building")
 					MatchSettings.grid_data_p2_p1_perspective[str(aa.tile_pos)].marked = "correct"
 					MatchSettings.grid_data_p2[str(aa.tile_pos)].broken = true
 					MatchSettings.grid_data_p2[str(aa.tile_pos)].building = ""
 				else:
-					print("hit nothing")
 					MatchSettings.grid_data_p2_p1_perspective[str(aa.tile_pos)].marked = "incorrect"
 			else:
 				target_grid = $"../P1G/GridContainer/grid"
+				var recap = target_grid.get_parent().get_parent().scheduled_recap
+				recap[aa.tile_pos] = {
+					"Type": "Bomb",
+					"Action": aa.Action,
+					"Tile": aa.tile_pos,
+				}
 				
 				if MatchSettings.grid_data_p1[str(aa.tile_pos)].building != "":
-					print("hit building")
-					MatchSettings.grid_data_p1[str(aa.tile_pos)].broken = true
 					MatchSettings.grid_data_p1_p2_perspective[str(aa.tile_pos)].marked = "correct"
+					MatchSettings.grid_data_p1[str(aa.tile_pos)].broken = true
+					MatchSettings.grid_data_p1[str(aa.tile_pos)].building = ""
 				else:
-					print("hit nothing")
 					MatchSettings.grid_data_p1_p2_perspective[str(aa.tile_pos)].marked = "incorrect"
 			
 			if player == 1:
@@ -266,6 +311,23 @@ func schedule_offensive(action, tile_pos):
 				if building_instance is AnimatedSprite2D:
 					building_instance.play("prep")
 	
+	if offensive_data.Instance:
+		var scene = load(offensive_data.Instance)
+		var instance = scene.instantiate()
+		own_grid.add_child(instance)
+		var global_posi = own_grid.to_global(
+			own_grid.map_to_local(building_origin)
+		)
+		instance.position = own_grid.to_local(global_posi)
+		instance.name = str(building_origin, " instance")
+		instance.z_index = 1000
+		
+		var tween = create_tween()
+		tween.tween_property(instance, "position", Vector2(global_posi.x, -2000), 3)
+		tween.play()
+		tween.finished.connect(destroy.bind(instance))
+		sound_handler.play_sound("Launch")
+	
 	schedule[str(tile_pos)] = {
 		"Type": "Offensive",
 		"Action": offensive_data.Name,
@@ -275,25 +337,38 @@ func schedule_offensive(action, tile_pos):
 		"From_building": building_origin,
 	}
 
+func cost_calc(building):
+	if str(Configs.buildings[building].ActionCost) == "Half":
+		if player == 1:
+			return ceili(float(MatchSettings.actionsPerTurnP2) / 2.0) + 1
+		elif player == 2:
+			return ceili(float(MatchSettings.actionsPerTurnP2) / 2.0) + 1
+	
+	var cost = Configs.buildings[building].ActionCost
+	for i in $"./GridContainer/BUILDINGS".get_children():
+		var data = Configs.buildings[i.get_meta("Building")]
+		if data.Name == building:
+			cost += Configs.buildings[building].CostIncrease
+	return cost
+
 func schedule_build(building, tile_pos):
 	var build_data = Configs.buildings[building]
 	if player == 1:
 		if !Configs.buildable_tiles.has(MatchSettings.grid_data_p1[str(tile_pos)].tileType):
 			return
 		if MatchSettings.grid_data_p1[str(tile_pos)].building != "":
-			#$"../../Interactions".building = null
-			#$GridContainer/grid/HoverHighlight.build_mode = false
 			return
 		if MatchSettings.grid_data_p1[str(tile_pos)].scheduled == true:
 			return
 		if MatchSettings.grid_data_p1[str(tile_pos)].broken == true:
 			return
-		if build_data.ActionCost > MatchSettings.actionsLeftP1:
+		
+		if cost_calc(build_data.Name) > MatchSettings.actionsLeftP1:
 			$"../../Interactions".building = null
 			$GridContainer/grid/HoverHighlight.build_mode = false
 			return
 		else:
-			MatchSettings.actionsLeftP1 -= build_data.ActionCost
+			MatchSettings.actionsLeftP1 -= cost_calc(build_data.Name)
 			$"../../CenterContainer/UI/PActions".text = str(MatchSettings.actionsLeftP1)
 			if MatchSettings.actionsLeftP1 == 0:
 				$"../../Interactions".building = null
@@ -308,12 +383,12 @@ func schedule_build(building, tile_pos):
 			return
 		if MatchSettings.grid_data_p2[str(tile_pos)].broken == true:
 			return
-		if build_data.ActionCost > MatchSettings.actionsLeftP2:
+		if cost_calc(build_data.Name) > MatchSettings.actionsLeftP2:
 			$"../../Interactions".building = null
 			$GridContainer/grid/HoverHighlight.build_mode = false
 			return
 		else:
-			MatchSettings.actionsLeftP2 -= build_data.ActionCost
+			MatchSettings.actionsLeftP2 -= cost_calc(build_data.Name)
 			$"../../CenterContainer/UI/PActions".text = str(MatchSettings.actionsLeftP2)
 			if MatchSettings.actionsLeftP2 == 0:
 				$"../../Interactions".building = null

@@ -15,10 +15,12 @@ var buildings = {
 		"Name": "Town",
 		"Path": "res://Assets/buildings/Town.tscn",
 		"IconPath": "res://Assets/sprites/Big_City_Building_1.png",
+		"Ruin_path": "res://Assets/buildings/town_ruin.tscn",
 		"ActionBonus": 1,
-		"ActionCost": 1,
+		"ActionCost": "Half",
 		"BuildDuration": 1,
-		"CostIncrease": 1,
+		"CostIncrease": 0,
+		"PointsOnDestroy": 1,
 	},
 	"MissileSilo": {
 		"Name": "MissileSilo",
@@ -27,7 +29,8 @@ var buildings = {
 		"ActionBonus": 0,
 		"ActionCost": 4,
 		"BuildDuration": 1,
-		"CostIncrease": 1,
+		"CostIncrease": 0,
+		"PointsOnDestroy": 1,
 	},
 }
 var offensive_actions = {
@@ -36,10 +39,11 @@ var offensive_actions = {
 		"Name": "Missile",
 		"IconPath": "res://Assets/sprites/missilesilo.png",
 		"Path": "res://Assets/buildings/MissileSilo.tscn",
+		"Instance": "res://Assets/Missiles/testtest.tscn",
 		"Needed_buildings": ["MissileSilo"],
 		"Source_building": "MissileSilo",
 		"ActionCost": 2,
-		"Travel_time": 2,
+		"Travel_time": 1,
 		"Size": 1,
 	},
 }

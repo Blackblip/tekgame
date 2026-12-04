@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://v8sdc8wh6yh"]
+
+[ext_resource type="Texture2D" uid="uid://3ud0lepyn2pf" path="res://Assets/sprites/missile.png" id="1_o3t83"]
+
+[node name="Missile" type="Sprite2D"]
+texture_filter = 1
+texture = ExtResource("1_o3t83")

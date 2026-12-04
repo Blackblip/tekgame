@@ -44,14 +44,13 @@ func updateActions():
 			MatchSettings.actionsPerTurnP2 = MatchSettings.starting_actions + actionsToGive
 			MatchSettings.actionsLeftP2 = MatchSettings.actionsPerTurnP2
 			$"../../../../CenterContainer/UI/PActions".text = str(MatchSettings.actionsLeftP2)
-	print(actionsToGive)
-
 func _ready():
 	turnHandler.turn_changed.connect(_turn_changed)
 func _turn_changed(turn):
 	for i in $".".get_children():
 		i.queue_free()
 	if str(turn) == str(player - 1):
+		updateActions()
 		var grid = $"../grid"
 		if player == 1:
 			for i in $".".get_children():

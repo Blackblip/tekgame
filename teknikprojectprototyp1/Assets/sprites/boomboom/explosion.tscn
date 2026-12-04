@@ -1,0 +1,57 @@
+[gd_scene load_steps=12 format=3 uid="uid://day5kv3pwpc5i"]
+
+[ext_resource type="Texture2D" uid="uid://m6ekwjg7mdoi" path="res://Assets/sprites/boomboom/Circle_explosion1.png" id="1_atbdy"]
+[ext_resource type="Texture2D" uid="uid://behxawpjhwlai" path="res://Assets/sprites/boomboom/Circle_explosion2.png" id="2_vvnm3"]
+[ext_resource type="Texture2D" uid="uid://cxwoccfxlq73y" path="res://Assets/sprites/boomboom/Circle_explosion3.png" id="3_n0yjf"]
+[ext_resource type="Texture2D" uid="uid://cen55p7tgoab2" path="res://Assets/sprites/boomboom/Circle_explosion4.png" id="4_f74j6"]
+[ext_resource type="Texture2D" uid="uid://b6vhur7ixco87" path="res://Assets/sprites/boomboom/Circle_explosion5.png" id="5_d3353"]
+[ext_resource type="Texture2D" uid="uid://dtn3xk0i07qoc" path="res://Assets/sprites/boomboom/Circle_explosion6.png" id="6_4eqah"]
+[ext_resource type="Texture2D" uid="uid://d00q2qisym0e1" path="res://Assets/sprites/boomboom/Circle_explosion7.png" id="7_cbioh"]
+[ext_resource type="Texture2D" uid="uid://d4d44yy2x7gi8" path="res://Assets/sprites/boomboom/Circle_explosion8.png" id="8_iouei"]
+[ext_resource type="Texture2D" uid="uid://cw32j8mvo0ipj" path="res://Assets/sprites/boomboom/Circle_explosion9.png" id="9_v6mog"]
+[ext_resource type="Texture2D" uid="uid://enq54wsl7wwn" path="res://Assets/sprites/boomboom/Circle_explosion10.png" id="10_crpv1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yj7qp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_atbdy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_vvnm3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_n0yjf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_f74j6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_d3353")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_4eqah")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_cbioh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_iouei")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_v6mog")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_crpv1")
+}],
+"loop": false,
+"name": &"default",
+"speed": 18.0
+}]
+
+[node name="Explosion" type="AnimatedSprite2D"]
+texture_filter = 1
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_yj7qp")
+autoplay = "default"
+frame_progress = 0.100199

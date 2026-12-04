@@ -1,7 +1,7 @@
 extends Node
 
 var cost_multiplier: float = 1
-var starting_actions: int = 2
+var starting_actions: int = 6
 var total_turns: int = 30
 var p1_map: String = ""
 var p2_map: String = ""

@@ -98,6 +98,11 @@ func prepare_grid_data():
 		tileID.text = str(MatchSettings.grid_data_p2[str(cell)].tile_id)
 
 func update_grid_visuals():
+	for i in $P2G/GridContainer/IconsTile.get_children():
+		i.queue_free()
+	for i in $P1G/GridContainer/IconsTile.get_children():
+		i.queue_free()
+	
 	if current_turn == 0:
 		for cell in p1Grid.get_used_cells():
 			var _tile_data = p1Grid.get_cell_tile_data(cell)
@@ -105,6 +110,14 @@ func update_grid_visuals():
 			if Configs.tile_types.has(tile_type):
 				var tile = Configs.tile_types[tile_type]
 				p1Grid.set_cell(cell, tile[0], tile[1])
+			if MatchSettings.grid_data_p1[str(cell)]["broken"] == true:
+				var folder = $P1G/GridContainer/IconsTile
+				var ruin_scene = load("res://Assets/Icons/ruin.tscn")
+				var ruin_instance = ruin_scene.instantiate()
+				folder.add_child(ruin_instance)
+				var global_pos = $P1G/GridContainer/grid.to_global($P1G/GridContainer/grid.map_to_local(cell))
+				ruin_instance.global_position = global_pos
+				ruin_instance.name = str(MatchSettings.grid_data_p1[str(cell)].tile_pos)
 		for cell in p2Grid.get_used_cells():
 			if MatchSettings.grid_data_p2_p1_perspective[str(cell)]["building"] == true:
 				var cell_data = MatchSettings.grid_data_p2[str(cell)]
@@ -129,6 +142,14 @@ func update_grid_visuals():
 			if Configs.tile_types.has(tile_type):
 				var tile = Configs.tile_types[tile_type]
 				p2Grid.set_cell(cell, tile[0], tile[1])
+			if MatchSettings.grid_data_p2[str(cell)]["broken"] == true:
+				var folder = $P2G/GridContainer/IconsTile
+				var ruin_scene = load("res://Assets/Icons/ruin.tscn")
+				var ruin_instance = ruin_scene.instantiate()
+				folder.add_child(ruin_instance)
+				var global_pos = $P2G/GridContainer/grid.to_global($P2G/GridContainer/grid.map_to_local(cell))
+				ruin_instance.global_position = global_pos
+				ruin_instance.name = str(MatchSettings.grid_data_p2[str(cell)].tile_pos)
 		for cell in p1Grid.get_used_cells():
 			if MatchSettings.grid_data_p2_p1_perspective[str(cell)]["building"] == true:
 				var cell_data = MatchSettings.grid_data_p1[str(cell)]

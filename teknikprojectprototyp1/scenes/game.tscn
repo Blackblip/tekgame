@@ -142,6 +142,9 @@ metadata/Player = 2
 position = Vector2(-600, -1)
 script = ExtResource("3_iywne")
 
+[node name="IconsTile" type="Node2D" parent="TurnHandler/P2G/GridContainer"]
+position = Vector2(-600, -1)
+
 [node name="pName" type="Label" parent="TurnHandler/P2G"]
 offset_left = 744.0
 offset_top = 4.0
@@ -175,6 +178,8 @@ metadata/Player = 1
 
 [node name="BUILDINGS" type="Node2D" parent="TurnHandler/P1G/GridContainer"]
 script = ExtResource("3_iywne")
+
+[node name="IconsTile" type="Node2D" parent="TurnHandler/P1G/GridContainer"]
 
 [node name="pName" type="Label" parent="TurnHandler/P1G"]
 offset_left = 140.0
@@ -249,9 +254,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = 44.0
-offset_top = 551.0
+offset_top = 559.0
 offset_right = 1178.0
-offset_bottom = 635.0
+offset_bottom = 639.0
 grow_horizontal = 2
 grow_vertical = 2
 vertical_scroll_mode = 0
@@ -375,6 +380,7 @@ mouse_filter = 2
 script = ExtResource("13_kvuet")
 
 [node name="Music" type="AudioStreamPlayer" parent="." node_paths=PackedStringArray("Player")]
+pitch_scale = 0.9
 autoplay = true
 script = ExtResource("14_trtic")
 Player = NodePath(".")
