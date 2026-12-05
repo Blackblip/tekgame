@@ -30,7 +30,7 @@ var buildings = {
 		"ActionCost": 4,
 		"BuildDuration": 1,
 		"CostIncrease": 0,
-		"PointsOnDestroy": 1,
+		"PointsOnDestroy": 2,
 	},
 }
 var offensive_actions = {
@@ -46,4 +46,27 @@ var offensive_actions = {
 		"Travel_time": 1,
 		"Size": 1,
 	},
+}
+var defensive_actions = {
+	"Repair" = {
+		"Type": "Repair",
+		"Name": "Repair",
+		"IconPath": "res://Assets/sprites/missilesilo.png",
+		"Path": "res://Assets/buildings/MissileSilo.tscn",
+		"Needed_buildings": ["MissileSilo"],
+		"Source_building": "MissileSilo",
+		"ActionCost": 2,
+		"Preparation": 1,
+	},
+	"Protect" = {
+		"Type": "Protect",
+		"Name": "Protect",
+		"IconPath": "res://Assets/sprites/missilesilo.png",
+		"Path": "res://Assets/buildings/MissileSilo.tscn",
+		"Needed_buildings": ["MissileSilo"],
+		"Source_building": "MissileSilo",
+		"ActionCost": 2,
+		"Preparation": 1,
+		"Duration": 2,
+	}
 }

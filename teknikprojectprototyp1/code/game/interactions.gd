@@ -16,11 +16,13 @@ var selected_grid: TileMapLayer
 
 var selectEnable = true
 var building
+var defensive
 var offensive
 
 func _ready():
 	$Main/Expansive.pressed.connect(_building_category_show.bind())
 	$Main/Offensive.pressed.connect(_offensive_category_show.bind())
+	$Main/Defensive.pressed.connect(_defensive_category_show.bind())
 
 	tempButton.visible = false
 	showorhide(false)
@@ -204,6 +206,30 @@ func _building_category_show():
 
 		newButton.pressed.connect(_build.bind(building_data))
 
+func _defensive_category_show():
+	cleanse_info_ui()
+	clear_selection()
+	building = null
+	offensive = null
+	$Expansive.visible = false
+	$Defensive.visible = true
+	$Offensive.visible = false
+	
+	$Main.visible = false
+	
+	set_hover_modes(false, false)
+	for i in $Defensive.get_children():
+		if i.name != "Cancel" and i.name != "Return":
+			i.queue_free()
+	for i in Configs.defensive_actions:
+		var defensive_data = Configs.defensive_actions[i]
+		var newButton: TextureButton = tempButton.duplicate()
+		newButton.texture_normal = load(defensive_data.IconPath)
+		$Defensive.add_child(newButton)
+		newButton.name = defensive_data.Name
+		newButton.visible = true
+		newButton.pressed.connect(_defend.bind(defensive_data))
+
 func _offensive_category_show():
 	cleanse_info_ui()
 	clear_selection()
@@ -226,6 +252,29 @@ func _offensive_category_show():
 		newButton.visible = true
 		newButton.pressed.connect(_offensive.bind(offensive_data))
 
+func _defend(data: Dictionary):
+	cleanse_info_ui()
+	clear_selection()
+
+	print(data.Name)
+
+	offensive = null
+	building = null
+
+	if defensive == data.Name:
+		defensive = null
+		set_hover_modes(false, false)
+		return
+
+	defensive = data.Name
+
+	dupe_info_ui(data.Name)
+	dupe_info_ui(str("Cost: ", data.ActionCost))
+	dupe_info_ui(str("Duration until done: ", data.Preparation))
+	if data.has("Duration"):
+		dupe_info_ui(str("Lasts for: ", data.Duration, " turns"))
+
+	set_hover_modes(true, false)
 
 func _offensive(offensive_data):
 	clear_selection()
@@ -235,7 +284,10 @@ func _offensive(offensive_data):
 		set_hover_modes(false, false)
 		return
 	
+	
 	building = null
+	defensive = null
+	
 	offensive = offensive_data.Name
 	set_hover_modes(false, false)
 	dupe_info_ui(offensive_data.Name)
@@ -252,6 +304,7 @@ func _build(build_data):
 	print(build_data.Name)
 
 	offensive = null
+	defensive = null
 
 	if building == build_data.Name:
 		building = null

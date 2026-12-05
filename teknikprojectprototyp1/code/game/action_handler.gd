@@ -112,10 +112,13 @@ func perform_scheduled_actions():
 				}
 				
 				if MatchSettings.grid_data_p2[str(aa.tile_pos)].building != "":
+					# hit
+					MatchSettings.scoreP1 += Configs.buildings[MatchSettings.grid_data_p2[str(aa.tile_pos)].building].PointsOnDestroy
 					MatchSettings.grid_data_p2_p1_perspective[str(aa.tile_pos)].marked = "correct"
 					MatchSettings.grid_data_p2[str(aa.tile_pos)].broken = true
 					MatchSettings.grid_data_p2[str(aa.tile_pos)].building = ""
 				else:
+					# miss
 					MatchSettings.grid_data_p2_p1_perspective[str(aa.tile_pos)].marked = "incorrect"
 			else:
 				target_grid = $"../P1G/GridContainer/grid"
@@ -127,10 +130,13 @@ func perform_scheduled_actions():
 				}
 				
 				if MatchSettings.grid_data_p1[str(aa.tile_pos)].building != "":
+					# hit
+					MatchSettings.scoreP2 += Configs.buildings[MatchSettings.grid_data_p1[str(aa.tile_pos)].building].PointsOnDestroy
 					MatchSettings.grid_data_p1_p2_perspective[str(aa.tile_pos)].marked = "correct"
 					MatchSettings.grid_data_p1[str(aa.tile_pos)].broken = true
 					MatchSettings.grid_data_p1[str(aa.tile_pos)].building = ""
 				else:
+					# miss
 					MatchSettings.grid_data_p1_p2_perspective[str(aa.tile_pos)].marked = "incorrect"
 			
 			if player == 1:
