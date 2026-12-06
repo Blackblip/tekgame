@@ -1,7 +1,6 @@
-[gd_scene load_steps=4 format=3 uid="uid://dk1xrvpjkako2"]
+[gd_scene load_steps=3 format=3 uid="uid://dk1xrvpjkako2"]
 
-[ext_resource type="Texture2D" uid="uid://80ftam8eiut1" path="res://Assets/sprites/missilesilo.png" id="1_jclt8"]
-[ext_resource type="Texture2D" uid="uid://cfku72eqq8ea2" path="res://Assets/sprites/missilesilo13124.png" id="2_tsjxe"]
+[ext_resource type="Texture2D" uid="uid://ccjpf2soitbyj" path="res://Assets/sprites/Military_base_1.png" id="1_jclt8"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_s3pgm"]
 animations = [{
@@ -16,9 +15,6 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_jclt8")
-}, {
-"duration": 1.0,
-"texture": ExtResource("2_tsjxe")
 }],
 "loop": true,
 "name": &"prep",
@@ -29,4 +25,3 @@ animations = [{
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_s3pgm")
 animation = &"prep"
-frame_progress = 0.14262

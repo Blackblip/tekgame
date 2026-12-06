@@ -35,7 +35,17 @@ offset_bottom = 487.0
 mouse_filter = 2
 script = ExtResource("3_rarhs")
 
-[node name="Play" type="Button" parent="."]
+[node name="BLACK" type="ColorRect" parent="."]
+visible = false
+z_index = -5
+offset_left = 307.0
+offset_top = 72.0
+offset_right = 830.0
+offset_bottom = 487.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Play" type="Button" parent="." node_paths=PackedStringArray("focus_target")]
 z_index = -6
 texture_filter = 1
 offset_left = 320.0
@@ -49,6 +59,9 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_jlsqs")
 text = "Play
 "
 script = ExtResource("4_rarhs")
+focus_target = NodePath("../Marker2D")
+zoom_amount = 10.0
+animation_duration = 0.7
 
 [node name="BackgroundBunker" type="Sprite2D" parent="."]
 texture_filter = 1
@@ -66,3 +79,6 @@ position = Vector2(1152, 648)
 offset = Vector2(-624.86, -312.69)
 enabled = false
 zoom = Vector2(8.855, 8.855)
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(532, 337)

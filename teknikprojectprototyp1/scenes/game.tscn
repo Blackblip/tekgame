@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://dfol304vf38b7"]
+[gd_scene load_steps=22 format=3 uid="uid://dfol304vf38b7"]
 
 [ext_resource type="Script" uid="uid://cvw2sg0y2m6e1" path="res://code/game/action_handler.gd" id="2_lbhrr"]
 [ext_resource type="Script" uid="uid://d4n58ctcbe3" path="res://code/game/turn_handler.gd" id="2_yqjtg"]
@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://v5kq3s2xq8bf" path="res://code/makeVis.gd" id="13_kvuet"]
 [ext_resource type="Script" uid="uid://di7jm0v8mpgf8" path="res://code/music_handler.gd" id="14_trtic"]
 [ext_resource type="Script" uid="uid://dmnvr47mev0h" path="res://code/sound_handler.gd" id="15_ir15t"]
+[ext_resource type="Shader" uid="uid://bq8bjkhcgx7cv" path="res://scenes/test.gdshader" id="16_ca42v"]
 
 [sub_resource type="Theme" id="Theme_lnu2h"]
 
@@ -37,6 +38,18 @@ shader_parameter/vignette_strength = 0.254
 shader_parameter/chromatic_aberration = 0.001
 shader_parameter/noise_strength = 0.1
 shader_parameter/brightness = 1.55
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rysoc"]
+shader = ExtResource("16_ca42v")
+shader_parameter/background = Color(0.0117647, 0.0156863, 0.0235294, 0.392157)
+shader_parameter/grid_color = Color(0.0196078, 0.34902, 0.419608, 0.482353)
+shader_parameter/accent_cyan = Color(0, 0.65098, 0.85098, 0.501961)
+shader_parameter/accent_red = Color(0.85098, 0.121569, 0.121569, 0.486275)
+shader_parameter/grid_size = 43.29
+shader_parameter/grid_strength = 0.605
+shader_parameter/scan_speed = 0.28
+shader_parameter/glow = 1.465
+shader_parameter/noise_strength = 0.045
 
 [node name="Game" type="Node2D"]
 position = Vector2(-34, 0)
@@ -118,6 +131,7 @@ autowrap_mode = 3
 script = ExtResource("2_yqjtg")
 
 [node name="P2G" type="Node2D" parent="TurnHandler" node_paths=PackedStringArray("sound_handler")]
+visible = false
 z_index = 1
 z_as_relative = false
 position = Vector2(-34, 0)
@@ -154,7 +168,20 @@ mouse_filter = 0
 text = "PLAYER 2"
 horizontal_alignment = 1
 
+[node name="pScore" type="Label" parent="TurnHandler/P2G"]
+visible = false
+offset_left = 744.0
+offset_top = 249.0
+offset_right = 1077.0
+offset_bottom = 319.0
+mouse_filter = 0
+theme_override_font_sizes/font_size = 50
+text = "SCORE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="P1G" type="Node2D" parent="TurnHandler" node_paths=PackedStringArray("sound_handler")]
+visible = false
 position = Vector2(-34, 0)
 script = ExtResource("2_lbhrr")
 sound_handler = NodePath("../../SoundsP2")
@@ -189,6 +216,18 @@ offset_bottom = 27.0
 mouse_filter = 0
 text = "PLAYER 1"
 horizontal_alignment = 1
+
+[node name="pScore" type="Label" parent="TurnHandler/P1G"]
+visible = false
+offset_left = 140.0
+offset_top = 249.0
+offset_right = 473.0
+offset_bottom = 319.0
+mouse_filter = 0
+theme_override_font_sizes/font_size = 50
+text = "SCORE"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="TileIDS" type="Control" parent="TurnHandler"]
 layout_mode = 3
@@ -396,3 +435,14 @@ metadata/Player = 0
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(610, 322)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+z_index = -4096
+texture_filter = 1
+material = SubResource("ShaderMaterial_rysoc")
+offset_left = 3.0
+offset_top = -25.0
+offset_right = 1214.0
+offset_bottom = 688.0
+mouse_filter = 2

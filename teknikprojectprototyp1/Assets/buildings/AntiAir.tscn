@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://casnk8ej7xwtp"]
+
+[ext_resource type="Texture2D" uid="uid://i3yxc3jh68h3" path="res://Assets/sprites/Antiair.png" id="1_dpy51"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s3pgm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dpy51")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dpy51")
+}],
+"loop": true,
+"name": &"prep",
+"speed": 2.5
+}]
+
+[node name="AntiAir" type="AnimatedSprite2D"]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_s3pgm")
